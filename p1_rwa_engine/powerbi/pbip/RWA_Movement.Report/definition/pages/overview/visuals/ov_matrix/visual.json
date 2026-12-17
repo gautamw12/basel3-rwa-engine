@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "ov_matrix",
+  "position": {
+    "x": 20,
+    "y": 408,
+    "z": 8000,
+    "width": 1240,
+    "height": 296,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "segment_name"
+                }
+              },
+              "queryRef": "dim_product.segment_name",
+              "nativeQueryRef": "segment_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "product_name"
+                }
+              },
+              "queryRef": "dim_product.product_name",
+              "nativeQueryRef": "product_name"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "Loans (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.Loans (latest)",
+              "nativeQueryRef": "Loans (latest)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "EAD (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.EAD (latest)",
+              "nativeQueryRef": "EAD (latest)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "SA RWA (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.SA RWA (latest)",
+              "nativeQueryRef": "SA RWA (latest)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "Average risk weight (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.Average risk weight (latest)",
+              "nativeQueryRef": "Average risk weight (latest)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "IRB RWA (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.IRB RWA (latest)",
+              "nativeQueryRef": "IRB RWA (latest)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Portfolio by segment and product, latest month-end'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

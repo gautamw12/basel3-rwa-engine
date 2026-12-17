@@ -1,0 +1,1391 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "dim_date",
+        "lineageTag": "70d0f323-4dfc-55e3-8092-2192e413d3a7",
+        "columns": [
+          {
+            "name": "period_end",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end",
+            "summarizeBy": "none",
+            "lineageTag": "089a03de-7444-58cd-94e1-5ef2215e061c",
+            "formatString": "Short Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "month_label",
+            "dataType": "string",
+            "sourceColumn": "month_label",
+            "summarizeBy": "none",
+            "lineageTag": "43ec9a7c-b40b-5b79-86c5-626f3fd71d65",
+            "sortByColumn": "month_sort"
+          },
+          {
+            "name": "month_sort",
+            "dataType": "int64",
+            "sourceColumn": "month_sort",
+            "summarizeBy": "none",
+            "lineageTag": "a1edf466-ee1b-5bd9-8c23-8f7a8e0148a3",
+            "isHidden": true
+          },
+          {
+            "name": "floor_pct",
+            "dataType": "double",
+            "sourceColumn": "floor_pct",
+            "summarizeBy": "none",
+            "lineageTag": "9431efbe-2ce9-5922-a446-9a7ec322620a"
+          },
+          {
+            "name": "planted_event",
+            "dataType": "string",
+            "sourceColumn": "planted_event",
+            "summarizeBy": "none",
+            "lineageTag": "711f9258-4b0d-5b47-9c35-ff4b996d1baf"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_date.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"period_end\", type date}, {\"month_label\", type text}, {\"month_sort\", Int64.Type}, {\"floor_pct\", type number}, {\"planted_event\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "lineageTag": "31617391-52c4-5a8f-94bc-2fee46dc7339",
+        "columns": [
+          {
+            "name": "product_code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none",
+            "lineageTag": "cd9c176f-7f18-5ee2-858a-e3df9cd947ef"
+          },
+          {
+            "name": "product_name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none",
+            "lineageTag": "709650e4-89d4-5eaf-945d-5b151a38d6c5"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none",
+            "lineageTag": "fda9dec0-9de5-58f9-8102-235d0932b80c"
+          },
+          {
+            "name": "segment_name",
+            "dataType": "string",
+            "sourceColumn": "segment_name",
+            "summarizeBy": "none",
+            "lineageTag": "29e0fde9-fa61-51f9-81d7-c5952e21b815"
+          },
+          {
+            "name": "sa_treatment",
+            "dataType": "string",
+            "sourceColumn": "sa_treatment",
+            "summarizeBy": "none",
+            "lineageTag": "1353ff80-3e7c-5219-8387-d2ff40a93b64"
+          },
+          {
+            "name": "commitment_type",
+            "dataType": "string",
+            "sourceColumn": "commitment_type",
+            "summarizeBy": "none",
+            "lineageTag": "4cedf613-1369-5013-8fa1-02ad2ac68393"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_product.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"product_code\", type text}, {\"product_name\", type text}, {\"segment\", type text}, {\"segment_name\", type text}, {\"sa_treatment\", type text}, {\"commitment_type\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_entity",
+        "lineageTag": "cb340ef7-bdc3-59db-bb30-d8c04dc4dcf1",
+        "columns": [
+          {
+            "name": "entity",
+            "dataType": "string",
+            "sourceColumn": "entity",
+            "summarizeBy": "none",
+            "lineageTag": "8e906152-e486-5593-b078-644826fb7285"
+          },
+          {
+            "name": "entity_name",
+            "dataType": "string",
+            "sourceColumn": "entity_name",
+            "summarizeBy": "none",
+            "lineageTag": "9a7d90ed-1fc7-59ca-8088-7b2ed1544c85"
+          },
+          {
+            "name": "home_currency",
+            "dataType": "string",
+            "sourceColumn": "home_currency",
+            "summarizeBy": "none",
+            "lineageTag": "b352c26b-a03f-5980-84b9-43f6ec4e917a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_entity",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_entity.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"entity\", type text}, {\"entity_name\", type text}, {\"home_currency\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_exposure_class",
+        "lineageTag": "fbb6e662-290a-5536-ad10-9cd6fe4b9992",
+        "columns": [
+          {
+            "name": "reporting_class",
+            "dataType": "string",
+            "sourceColumn": "reporting_class",
+            "summarizeBy": "none",
+            "lineageTag": "241d276a-49e4-5dc4-ad45-25b5e2a12a0e"
+          },
+          {
+            "name": "class_name",
+            "dataType": "string",
+            "sourceColumn": "class_name",
+            "summarizeBy": "none",
+            "lineageTag": "3833eac9-07ff-566b-8d32-22747ac564df",
+            "sortByColumn": "class_sort"
+          },
+          {
+            "name": "class_sort",
+            "dataType": "int64",
+            "sourceColumn": "class_sort",
+            "summarizeBy": "none",
+            "lineageTag": "c4ee0d18-43bc-59fa-b78b-c58562592f2f",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_exposure_class",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_exposure_class.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"reporting_class\", type text}, {\"class_name\", type text}, {\"class_sort\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_bridge_step",
+        "lineageTag": "bd02a3da-4711-5fc8-b004-fe14e1a30da5",
+        "columns": [
+          {
+            "name": "step",
+            "dataType": "string",
+            "sourceColumn": "step",
+            "summarizeBy": "none",
+            "lineageTag": "b8ca81b3-3bad-552f-a9a7-0bc3cb75b6be",
+            "sortByColumn": "step_sort"
+          },
+          {
+            "name": "step_sort",
+            "dataType": "int64",
+            "sourceColumn": "step_sort",
+            "summarizeBy": "none",
+            "lineageTag": "bb654f5d-4701-5576-b715-6a65c9743dbc",
+            "isHidden": true
+          },
+          {
+            "name": "step_group",
+            "dataType": "string",
+            "sourceColumn": "step_group",
+            "summarizeBy": "none",
+            "lineageTag": "7284950c-b39b-50a5-b7c6-2cf3c32474be"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_bridge_step",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\dim_bridge_step.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"step\", type text}, {\"step_sort\", Int64.Type}, {\"step_group\", type text}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_rwa",
+        "lineageTag": "50cc7c8c-61b0-5d96-a418-e3b655b5d3d3",
+        "columns": [
+          {
+            "name": "period_end",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end",
+            "summarizeBy": "none",
+            "lineageTag": "fb56a303-020e-5416-b17b-e6562077dc95",
+            "formatString": "Short Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "entity",
+            "dataType": "string",
+            "sourceColumn": "entity",
+            "summarizeBy": "none",
+            "lineageTag": "e85dd955-74f3-534c-b23f-6133891e8616"
+          },
+          {
+            "name": "product_code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none",
+            "lineageTag": "1f6b9cac-6ab0-511f-8040-448693f70a03"
+          },
+          {
+            "name": "reporting_class",
+            "dataType": "string",
+            "sourceColumn": "reporting_class",
+            "summarizeBy": "none",
+            "lineageTag": "0bf6107b-50df-572a-9b54-1107642dcfd4"
+          },
+          {
+            "name": "currency",
+            "dataType": "string",
+            "sourceColumn": "currency",
+            "summarizeBy": "none",
+            "lineageTag": "d9ae3e21-ca2e-5cd0-b4b2-92d9f4483f98"
+          },
+          {
+            "name": "ltv_bucket",
+            "dataType": "string",
+            "sourceColumn": "ltv_bucket",
+            "summarizeBy": "none",
+            "lineageTag": "cc6a1636-b526-5444-a2af-b19e2e40d9bc"
+          },
+          {
+            "name": "loan_count",
+            "dataType": "int64",
+            "sourceColumn": "loan_count",
+            "summarizeBy": "none",
+            "lineageTag": "ac59280c-828a-5595-a45c-9f8cc5050800"
+          },
+          {
+            "name": "on_balance_gross_eur",
+            "dataType": "double",
+            "sourceColumn": "on_balance_gross_eur",
+            "summarizeBy": "none",
+            "lineageTag": "07483745-8460-5116-9bf5-896cf3ca8f88"
+          },
+          {
+            "name": "provision_eur",
+            "dataType": "double",
+            "sourceColumn": "provision_eur",
+            "summarizeBy": "none",
+            "lineageTag": "0e4fb706-96e3-536b-97b4-7df11fefa312"
+          },
+          {
+            "name": "undrawn_eur",
+            "dataType": "double",
+            "sourceColumn": "undrawn_eur",
+            "summarizeBy": "none",
+            "lineageTag": "fcdcc029-7239-5558-b954-979fce580d95"
+          },
+          {
+            "name": "off_balance_ead_eur",
+            "dataType": "double",
+            "sourceColumn": "off_balance_ead_eur",
+            "summarizeBy": "none",
+            "lineageTag": "c78be7e0-341d-5553-9470-df78287c6adc"
+          },
+          {
+            "name": "crm_benefit_eur",
+            "dataType": "double",
+            "sourceColumn": "crm_benefit_eur",
+            "summarizeBy": "none",
+            "lineageTag": "b97d7374-5e82-56ea-8fb6-57449a0e5e11"
+          },
+          {
+            "name": "ead_eur",
+            "dataType": "double",
+            "sourceColumn": "ead_eur",
+            "summarizeBy": "none",
+            "lineageTag": "debb7070-fc4b-5c53-9afa-fc66d6da7d0a"
+          },
+          {
+            "name": "sa_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "sa_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "f701df03-0288-5132-8dc0-61a8e55b771b"
+          },
+          {
+            "name": "irb_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "irb_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "faa48e6a-530f-55ea-b219-caaf23c87861"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_rwa",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_rwa.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"period_end\", type date}, {\"entity\", type text}, {\"product_code\", type text}, {\"reporting_class\", type text}, {\"currency\", type text}, {\"ltv_bucket\", type text}, {\"loan_count\", Int64.Type}, {\"on_balance_gross_eur\", type number}, {\"provision_eur\", type number}, {\"undrawn_eur\", type number}, {\"off_balance_ead_eur\", type number}, {\"crm_benefit_eur\", type number}, {\"ead_eur\", type number}, {\"sa_rwa_eur\", type number}, {\"irb_rwa_eur\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "SA RWA",
+            "expression": "SUM ( fact_rwa[sa_rwa_eur] )",
+            "formatString": "#,0",
+            "description": "Standardised approach risk-weighted assets, EUR.",
+            "lineageTag": "f07468e9-5181-5541-9f2d-43bd62284a52"
+          },
+          {
+            "name": "IRB RWA",
+            "expression": "SUM ( fact_rwa[irb_rwa_eur] )",
+            "formatString": "#,0",
+            "description": "Simulated internal-model risk-weighted assets, EUR.",
+            "lineageTag": "b0f7c6f2-ce3e-51d1-9e93-70c018642226"
+          },
+          {
+            "name": "EAD",
+            "expression": "SUM ( fact_rwa[ead_eur] )",
+            "formatString": "#,0",
+            "description": "Exposure at default after credit conversion factors and collateral, EUR.",
+            "lineageTag": "56c2b9aa-1e3a-5a09-8936-b06607ac8ade"
+          },
+          {
+            "name": "Loans",
+            "expression": "SUM ( fact_rwa[loan_count] )",
+            "formatString": "#,0",
+            "description": "Number of loans.",
+            "lineageTag": "549bee07-01f2-54b7-8d7e-cd2173278a61"
+          },
+          {
+            "name": "Average risk weight",
+            "expression": "DIVIDE ( [SA RWA], [EAD] )",
+            "formatString": "0.0%",
+            "description": "SA RWA divided by EAD.",
+            "lineageTag": "0ceb43fb-fba3-5c2d-b834-4f01a8fe2a3f"
+          },
+          {
+            "name": "SA RWA (latest)",
+            "expression": "CALCULATE ( [SA RWA], LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "#,0",
+            "description": "SA RWA at the last month-end in the current filter context.",
+            "lineageTag": "f999d744-279c-5714-b32f-92d26ec6f0cf"
+          },
+          {
+            "name": "IRB RWA (latest)",
+            "expression": "CALCULATE ( [IRB RWA], LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "#,0",
+            "description": "IRB RWA at the last month-end in context.",
+            "lineageTag": "0ed0ef14-2674-5789-a7c7-293ef275d0b5"
+          },
+          {
+            "name": "EAD (latest)",
+            "expression": "CALCULATE ( [EAD], LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "#,0",
+            "description": "EAD at the last month-end in context.",
+            "lineageTag": "1e720605-cba5-51f2-a10c-8cc429a0d004"
+          },
+          {
+            "name": "Loans (latest)",
+            "expression": "CALCULATE ( [Loans], LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "#,0",
+            "description": "Loans at the last month-end in context.",
+            "lineageTag": "0c6ead40-11c7-57fc-9a57-1e2a9aadc9cc"
+          },
+          {
+            "name": "Average risk weight (latest)",
+            "expression": "DIVIDE ( [SA RWA (latest)], [EAD (latest)] )",
+            "formatString": "0.0%",
+            "description": "Average risk weight at the last month-end in context.",
+            "lineageTag": "e4dcfe00-3719-5fd4-972a-fc8855281900"
+          },
+          {
+            "name": "IRB to SA ratio",
+            "expression": "DIVIDE ( [IRB RWA (latest)], [SA RWA (latest)] )",
+            "formatString": "0.0%",
+            "description": "Below the floor percentage means the output floor binds.",
+            "lineageTag": "90a4095f-8ba6-51c4-9530-5ec14eaaf226"
+          },
+          {
+            "name": "Floor %",
+            "expression": "CALCULATE ( MAX ( dim_date[floor_pct] ), LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "0.0%",
+            "description": "Output floor calibration in force at the month-end (RBC90.1 phase-in).",
+            "lineageTag": "87e2418c-c690-5ec0-ac20-c6f0eec728b0"
+          },
+          {
+            "name": "Output floor RWA",
+            "expression": "[Floor %] * [SA RWA (latest)]",
+            "formatString": "#,0",
+            "description": "Floor percentage times SA RWA.",
+            "lineageTag": "b15d21a9-4e64-5f61-bdd6-557e8f21ce40"
+          },
+          {
+            "name": "Floor add-on",
+            "expression": "MAX ( 0, [Output floor RWA] - [IRB RWA (latest)] )",
+            "formatString": "#,0",
+            "description": "RWA added by the output floor. Responds to slicers, so it shows the floor at any sub-portfolio level.",
+            "lineageTag": "a511a426-46e2-5de1-9830-780789088176"
+          },
+          {
+            "name": "Floored RWA",
+            "expression": "MAX ( [IRB RWA (latest)], [Output floor RWA] )",
+            "formatString": "#,0",
+            "description": "max(IRB RWA, floor % x SA RWA), RBC20.4.",
+            "lineageTag": "2ea88db8-63b1-5c3c-a420-cd034779d36f"
+          },
+          {
+            "name": "Floored RWA (72.5% fully loaded)",
+            "expression": "MAX ( [IRB RWA (latest)], 0.725 * [SA RWA (latest)] )",
+            "formatString": "#,0",
+            "description": "What the floor would require at its final 72.5% calibration.",
+            "lineageTag": "f6cd2bca-ff24-5d3d-98ac-866da1542e5e"
+          },
+          {
+            "name": "Floor add-on (72.5% fully loaded)",
+            "expression": "[Floored RWA (72.5% fully loaded)] - [IRB RWA (latest)]",
+            "formatString": "#,0",
+            "description": "Add-on at the final 72.5% calibration.",
+            "lineageTag": "fa0fc8d9-160e-5995-a8a5-ec34f5133af8"
+          }
+        ]
+      },
+      {
+        "name": "fact_rwa_movement",
+        "lineageTag": "790363b3-53e7-5959-9763-7b33c1914921",
+        "columns": [
+          {
+            "name": "period_end",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end",
+            "summarizeBy": "none",
+            "lineageTag": "d235b460-26e2-5163-b42e-4bd702f8d529",
+            "formatString": "Short Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "step",
+            "dataType": "string",
+            "sourceColumn": "step",
+            "summarizeBy": "none",
+            "lineageTag": "c60aa642-6971-5ab3-b29d-3e72c0b72118"
+          },
+          {
+            "name": "entity",
+            "dataType": "string",
+            "sourceColumn": "entity",
+            "summarizeBy": "none",
+            "lineageTag": "85e753e8-78c9-5b7d-9be6-d53bb92352b0"
+          },
+          {
+            "name": "product_code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none",
+            "lineageTag": "4aa69dad-8efb-5f88-816a-359b3c5f8eb1"
+          },
+          {
+            "name": "reporting_class",
+            "dataType": "string",
+            "sourceColumn": "reporting_class",
+            "summarizeBy": "none",
+            "lineageTag": "3d70a515-90a8-54a5-8925-56fee405110f"
+          },
+          {
+            "name": "currency",
+            "dataType": "string",
+            "sourceColumn": "currency",
+            "summarizeBy": "none",
+            "lineageTag": "6f56ee29-b3da-5330-8559-79afb61c73ee"
+          },
+          {
+            "name": "loan_count",
+            "dataType": "int64",
+            "sourceColumn": "loan_count",
+            "summarizeBy": "none",
+            "lineageTag": "c126b7ca-110f-5a10-8dcb-c9d567cab33c"
+          },
+          {
+            "name": "rwa_change_eur",
+            "dataType": "double",
+            "sourceColumn": "rwa_change_eur",
+            "summarizeBy": "none",
+            "lineageTag": "02735ffd-5105-5e14-8f7e-d9e72d96830f"
+          },
+          {
+            "name": "ead_change_eur",
+            "dataType": "double",
+            "sourceColumn": "ead_change_eur",
+            "summarizeBy": "none",
+            "lineageTag": "650d686c-7b2d-54b3-b2c4-f1f8522ffdca"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_rwa_movement",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_rwa_movement.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"period_end\", type date}, {\"step\", type text}, {\"entity\", type text}, {\"product_code\", type text}, {\"reporting_class\", type text}, {\"currency\", type text}, {\"loan_count\", Int64.Type}, {\"rwa_change_eur\", type number}, {\"ead_change_eur\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "RWA change",
+            "expression": "SUM ( fact_rwa_movement[rwa_change_eur] )",
+            "formatString": "#,0",
+            "description": "Month-on-month change in SA RWA attributed to a driver.",
+            "lineageTag": "2a8e53eb-768c-500c-a9a2-70733990f781"
+          },
+          {
+            "name": "EAD change",
+            "expression": "SUM ( fact_rwa_movement[ead_change_eur] )",
+            "formatString": "#,0",
+            "description": "Month-on-month change in EAD attributed to a driver.",
+            "lineageTag": "e184ee71-3ca8-52f6-865c-13ba384a7655"
+          },
+          {
+            "name": "Loans affected",
+            "expression": "SUM ( fact_rwa_movement[loan_count] )",
+            "formatString": "#,0",
+            "description": "Loans contributing to the driver.",
+            "lineageTag": "127cac05-477b-5acf-ad15-e69b549f02ce"
+          },
+          {
+            "name": "RWA change % of opening",
+            "expression": "DIVIDE ( [RWA change], CALCULATE ( [Opening RWA], ALL ( dim_bridge_step ) ) )",
+            "formatString": "0.00%",
+            "description": "Driver as a share of opening RWA.",
+            "lineageTag": "bc5ffdf0-0a2c-50b8-ba09-5ea11a7d8bfa"
+          },
+          {
+            "name": "Movement check",
+            "expression": "CALCULATE ( [Bridge amount], ALL ( dim_bridge_step ) ) - [SA RWA]",
+            "formatString": "#,0.00",
+            "description": "Control: opening plus all drivers minus closing RWA. Zero for any single month after November 2025.",
+            "lineageTag": "e2f7074b-117d-57da-8f4a-c3b40ed37c58"
+          }
+        ]
+      },
+      {
+        "name": "fact_rwa_bridge",
+        "lineageTag": "82954c2a-8a17-5685-a255-fede51a23666",
+        "columns": [
+          {
+            "name": "period_end",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end",
+            "summarizeBy": "none",
+            "lineageTag": "2cea08ba-a2c9-592e-b4c7-6424dcd8fdb0",
+            "formatString": "Short Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "step",
+            "dataType": "string",
+            "sourceColumn": "step",
+            "summarizeBy": "none",
+            "lineageTag": "4742a99d-fdc3-5f7f-b104-2fbf0940018a"
+          },
+          {
+            "name": "entity",
+            "dataType": "string",
+            "sourceColumn": "entity",
+            "summarizeBy": "none",
+            "lineageTag": "54e72e8b-1a53-53a7-8a5f-a170353e83ee"
+          },
+          {
+            "name": "product_code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none",
+            "lineageTag": "2a66270a-5f87-5cba-86ab-f079449a7b22"
+          },
+          {
+            "name": "reporting_class",
+            "dataType": "string",
+            "sourceColumn": "reporting_class",
+            "summarizeBy": "none",
+            "lineageTag": "ff69f118-ccd0-56bb-883d-626a21f46847"
+          },
+          {
+            "name": "currency",
+            "dataType": "string",
+            "sourceColumn": "currency",
+            "summarizeBy": "none",
+            "lineageTag": "1ffd27ef-f284-5f57-99da-4f4472f0347a"
+          },
+          {
+            "name": "amount_eur",
+            "dataType": "double",
+            "sourceColumn": "amount_eur",
+            "summarizeBy": "none",
+            "lineageTag": "3911cd9a-2671-5209-bbc9-af424ef0b708"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_rwa_bridge",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_rwa_bridge.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"period_end\", type date}, {\"step\", type text}, {\"entity\", type text}, {\"product_code\", type text}, {\"reporting_class\", type text}, {\"currency\", type text}, {\"amount_eur\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Bridge amount",
+            "expression": "SUM ( fact_rwa_bridge[amount_eur] )",
+            "formatString": "#,0",
+            "description": "Opening RWA plus each movement driver. Its total over all steps is the closing RWA of the selected month.",
+            "lineageTag": "b7c83111-e836-5f94-bdfa-325592081b0e"
+          },
+          {
+            "name": "Opening RWA",
+            "expression": "CALCULATE ( [Bridge amount], dim_bridge_step[step] = \"Opening RWA\" )",
+            "formatString": "#,0",
+            "description": "RWA at the prior month-end.",
+            "lineageTag": "c9406996-39ec-5719-91f5-9fee0bf4cafc"
+          }
+        ]
+      },
+      {
+        "name": "fact_output_floor",
+        "lineageTag": "e60dc9eb-cbfb-55a0-bd28-276d64809d49",
+        "columns": [
+          {
+            "name": "period_end",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end",
+            "summarizeBy": "none",
+            "lineageTag": "a4516053-6700-5de8-bef1-20715815332e",
+            "formatString": "Short Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "loan_count",
+            "dataType": "int64",
+            "sourceColumn": "loan_count",
+            "summarizeBy": "none",
+            "lineageTag": "e38d14f7-6f2f-5f56-8731-c2038d403ed5"
+          },
+          {
+            "name": "sa_ead_eur",
+            "dataType": "double",
+            "sourceColumn": "sa_ead_eur",
+            "summarizeBy": "none",
+            "lineageTag": "0dd7fc24-51a6-5116-ae08-894a95e812f6"
+          },
+          {
+            "name": "sa_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "sa_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "b9dd90b5-245d-5bf6-8c53-9b03ba50617e"
+          },
+          {
+            "name": "irb_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "irb_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "3df69293-96bf-5a8f-ae6c-e0b28b6daf23"
+          },
+          {
+            "name": "floor_pct",
+            "dataType": "double",
+            "sourceColumn": "floor_pct",
+            "summarizeBy": "none",
+            "lineageTag": "5f391346-cef9-5143-8c30-bdd22edc41d6"
+          },
+          {
+            "name": "floor_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "floor_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "33424983-f18f-5419-85c8-f669a0f43ef7"
+          },
+          {
+            "name": "floor_add_on_eur",
+            "dataType": "double",
+            "sourceColumn": "floor_add_on_eur",
+            "summarizeBy": "none",
+            "lineageTag": "aad1ce11-3bc0-5cff-bcbb-4d7ff49c9d3c"
+          },
+          {
+            "name": "floored_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "floored_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "b4fdb17b-1559-5b42-95e8-a1f4d821f110"
+          },
+          {
+            "name": "floor_binding",
+            "dataType": "boolean",
+            "sourceColumn": "floor_binding",
+            "summarizeBy": "none",
+            "lineageTag": "b8d0908d-2b7f-520c-97b1-fc4f1a644201"
+          },
+          {
+            "name": "floored_rwa_capped_eur",
+            "dataType": "double",
+            "sourceColumn": "floored_rwa_capped_eur",
+            "summarizeBy": "none",
+            "lineageTag": "c8fc0d95-2b8c-5468-8623-6085f0c7a055"
+          },
+          {
+            "name": "floored_rwa_fully_loaded_eur",
+            "dataType": "double",
+            "sourceColumn": "floored_rwa_fully_loaded_eur",
+            "summarizeBy": "none",
+            "lineageTag": "d1b7f811-95e6-5587-8a9b-f35aa46d0ef0"
+          },
+          {
+            "name": "irb_to_sa_ratio",
+            "dataType": "double",
+            "sourceColumn": "irb_to_sa_ratio",
+            "summarizeBy": "none",
+            "lineageTag": "63c2596f-3873-5724-8c98-20583b4a0e1b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_output_floor",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_output_floor.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"period_end\", type date}, {\"loan_count\", Int64.Type}, {\"sa_ead_eur\", type number}, {\"sa_rwa_eur\", type number}, {\"irb_rwa_eur\", type number}, {\"floor_pct\", type number}, {\"floor_rwa_eur\", type number}, {\"floor_add_on_eur\", type number}, {\"floored_rwa_eur\", type number}, {\"floor_binding\", type logical}, {\"floored_rwa_capped_eur\", type number}, {\"floored_rwa_fully_loaded_eur\", type number}, {\"irb_to_sa_ratio\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_output_floor_class",
+        "lineageTag": "c188d59e-9903-5a58-b2fc-1fba7cd3d813",
+        "columns": [
+          {
+            "name": "period_end",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end",
+            "summarizeBy": "none",
+            "lineageTag": "07c3bea5-4b02-506d-b13f-2a843931ca97",
+            "formatString": "Short Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "entity",
+            "dataType": "string",
+            "sourceColumn": "entity",
+            "summarizeBy": "none",
+            "lineageTag": "1e303d55-5561-5699-b45c-523ec1bc44eb"
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none",
+            "lineageTag": "a12d4e88-3ce6-569b-bdae-16299d4735ad"
+          },
+          {
+            "name": "reporting_class",
+            "dataType": "string",
+            "sourceColumn": "reporting_class",
+            "summarizeBy": "none",
+            "lineageTag": "788592e6-cc18-50a2-ad2b-b509ea23d0d8"
+          },
+          {
+            "name": "sa_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "sa_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "e9f4f84e-b479-52a6-b0f8-9c3531b09ac3"
+          },
+          {
+            "name": "irb_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "irb_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "0d5bb141-d77a-5388-b9b8-f376cc025e99"
+          },
+          {
+            "name": "floor_add_on_allocated_eur",
+            "dataType": "double",
+            "sourceColumn": "floor_add_on_allocated_eur",
+            "summarizeBy": "none",
+            "lineageTag": "4829ef61-c19e-5b38-93d0-c081319010a2"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_output_floor_class",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_output_floor_class.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"period_end\", type date}, {\"entity\", type text}, {\"segment\", type text}, {\"reporting_class\", type text}, {\"sa_rwa_eur\", type number}, {\"irb_rwa_eur\", type number}, {\"floor_add_on_allocated_eur\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Floor add-on allocated",
+            "expression": "CALCULATE ( SUM ( fact_output_floor_class[floor_add_on_allocated_eur] ), LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "#,0",
+            "description": "Bank-level floor add-on allocated to exposure classes in proportion to each class's shortfall.",
+            "lineageTag": "823b7730-ef87-5206-be37-37c73d511822"
+          }
+        ]
+      },
+      {
+        "name": "fact_rw_basis",
+        "lineageTag": "5aba13c5-06e5-5d66-ad95-a99ed304ed3a",
+        "columns": [
+          {
+            "name": "period_end",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end",
+            "summarizeBy": "none",
+            "lineageTag": "31dc2642-eeca-5b5b-926f-1667cf5736a3",
+            "formatString": "Short Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "reporting_class",
+            "dataType": "string",
+            "sourceColumn": "reporting_class",
+            "summarizeBy": "none",
+            "lineageTag": "150fc319-77f6-5704-ad32-28a3f6882194"
+          },
+          {
+            "name": "rw_basis",
+            "dataType": "string",
+            "sourceColumn": "rw_basis",
+            "summarizeBy": "none",
+            "lineageTag": "4f39f73a-1959-5146-af27-945d6a4020f5"
+          },
+          {
+            "name": "risk_weight",
+            "dataType": "double",
+            "sourceColumn": "risk_weight",
+            "summarizeBy": "none",
+            "lineageTag": "fea32010-5b32-5c94-85f1-3bc1ecc62d8d"
+          },
+          {
+            "name": "loan_count",
+            "dataType": "int64",
+            "sourceColumn": "loan_count",
+            "summarizeBy": "none",
+            "lineageTag": "8de50cca-8ca6-5dd4-9900-83f5d420868f"
+          },
+          {
+            "name": "ead_eur",
+            "dataType": "double",
+            "sourceColumn": "ead_eur",
+            "summarizeBy": "none",
+            "lineageTag": "0d5599d3-6db9-5d7a-a2ae-92b58cbf9ed1"
+          },
+          {
+            "name": "sa_rwa_eur",
+            "dataType": "double",
+            "sourceColumn": "sa_rwa_eur",
+            "summarizeBy": "none",
+            "lineageTag": "3583edef-0c9b-5646-92aa-a3205e37fa7e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_rw_basis",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_rw_basis.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"period_end\", type date}, {\"reporting_class\", type text}, {\"rw_basis\", type text}, {\"risk_weight\", type number}, {\"loan_count\", Int64.Type}, {\"ead_eur\", type number}, {\"sa_rwa_eur\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Basis EAD",
+            "expression": "CALCULATE ( SUM ( fact_rw_basis[ead_eur] ), LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "#,0",
+            "description": "EAD by Basel paragraph.",
+            "lineageTag": "5727ca1a-c550-5502-be3e-dfabf0f32432"
+          },
+          {
+            "name": "Basis RWA",
+            "expression": "CALCULATE ( SUM ( fact_rw_basis[sa_rwa_eur] ), LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "#,0",
+            "description": "SA RWA by Basel paragraph.",
+            "lineageTag": "70f35432-9085-5e41-bb3f-3db0f0be6a15"
+          },
+          {
+            "name": "Basis loans",
+            "expression": "CALCULATE ( SUM ( fact_rw_basis[loan_count] ), LASTDATE ( dim_date[period_end] ) )",
+            "formatString": "#,0",
+            "description": "Loans by Basel paragraph.",
+            "lineageTag": "b81eea57-803b-5d03-96eb-02c0db02b6b5"
+          }
+        ]
+      },
+      {
+        "name": "fact_top_movers",
+        "lineageTag": "afee977b-29bb-5484-977f-b24868c0b038",
+        "columns": [
+          {
+            "name": "period_end",
+            "dataType": "dateTime",
+            "sourceColumn": "period_end",
+            "summarizeBy": "none",
+            "lineageTag": "640dce20-feb2-5dca-aa3a-3ea27fea1860",
+            "formatString": "Short Date",
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "step",
+            "dataType": "string",
+            "sourceColumn": "step",
+            "summarizeBy": "none",
+            "lineageTag": "e0133430-54eb-5ad8-8433-1a8df1f6e7be"
+          },
+          {
+            "name": "loan_id",
+            "dataType": "int64",
+            "sourceColumn": "loan_id",
+            "summarizeBy": "none",
+            "lineageTag": "4fdf9c19-6ea8-5bcc-896a-6b6a97d8a168"
+          },
+          {
+            "name": "entity",
+            "dataType": "string",
+            "sourceColumn": "entity",
+            "summarizeBy": "none",
+            "lineageTag": "e6cc3f73-faf0-5f5a-90c1-cdf65609712a"
+          },
+          {
+            "name": "product_code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none",
+            "lineageTag": "34dd5797-ed2b-5889-b029-ee98bcfd16bd"
+          },
+          {
+            "name": "reporting_class",
+            "dataType": "string",
+            "sourceColumn": "reporting_class",
+            "summarizeBy": "none",
+            "lineageTag": "766959d0-4bbe-5261-ba8c-a73d33d16c1f"
+          },
+          {
+            "name": "rw_basis_prior",
+            "dataType": "string",
+            "sourceColumn": "rw_basis_prior",
+            "summarizeBy": "none",
+            "lineageTag": "fa620746-d529-5ae4-90af-f59ced058de2"
+          },
+          {
+            "name": "rw_basis_current",
+            "dataType": "string",
+            "sourceColumn": "rw_basis_current",
+            "summarizeBy": "none",
+            "lineageTag": "42e276d2-e4b7-5f22-b15a-2ca90cfa9994"
+          },
+          {
+            "name": "rwa_prior_eur",
+            "dataType": "double",
+            "sourceColumn": "rwa_prior_eur",
+            "summarizeBy": "none",
+            "lineageTag": "af4fc37e-b73d-5066-aa46-9f9eb3542a31"
+          },
+          {
+            "name": "rwa_current_eur",
+            "dataType": "double",
+            "sourceColumn": "rwa_current_eur",
+            "summarizeBy": "none",
+            "lineageTag": "b3763410-78a7-5f18-9789-8deed13d33a7"
+          },
+          {
+            "name": "rwa_change_eur",
+            "dataType": "double",
+            "sourceColumn": "rwa_change_eur",
+            "summarizeBy": "none",
+            "lineageTag": "8eff6832-d05f-5601-83ce-800f0ddd72f1"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_top_movers",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(DataFolder & \"\\fact_top_movers.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+                "    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+                "    Typed = Table.TransformColumnTypes(Promoted, {{\"period_end\", type date}, {\"step\", type text}, {\"loan_id\", Int64.Type}, {\"entity\", type text}, {\"product_code\", type text}, {\"reporting_class\", type text}, {\"rw_basis_prior\", type text}, {\"rw_basis_current\", type text}, {\"rwa_prior_eur\", type number}, {\"rwa_current_eur\", type number}, {\"rwa_change_eur\", type number}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Mover RWA change",
+            "expression": "SUM ( fact_top_movers[rwa_change_eur] )",
+            "formatString": "#,0",
+            "description": "RWA change of an individual loan.",
+            "lineageTag": "21852d0a-76c5-532b-ac5a-e0acd16129c9"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d6c75228-f5df-5b0f-936f-23547caabc9d",
+        "fromTable": "fact_rwa",
+        "fromColumn": "period_end",
+        "toTable": "dim_date",
+        "toColumn": "period_end"
+      },
+      {
+        "name": "045caec4-0d64-525e-96f7-9846e29fee27",
+        "fromTable": "fact_rwa",
+        "fromColumn": "entity",
+        "toTable": "dim_entity",
+        "toColumn": "entity"
+      },
+      {
+        "name": "28aaf6cd-7a77-5318-bf55-cef5af701b7c",
+        "fromTable": "fact_rwa",
+        "fromColumn": "product_code",
+        "toTable": "dim_product",
+        "toColumn": "product_code"
+      },
+      {
+        "name": "fc37e3bf-3b3b-5079-87e6-ab20e301bdf3",
+        "fromTable": "fact_rwa",
+        "fromColumn": "reporting_class",
+        "toTable": "dim_exposure_class",
+        "toColumn": "reporting_class"
+      },
+      {
+        "name": "e8132131-2393-5b84-870e-588b3041314d",
+        "fromTable": "fact_rwa_movement",
+        "fromColumn": "period_end",
+        "toTable": "dim_date",
+        "toColumn": "period_end"
+      },
+      {
+        "name": "450ad946-ec0a-5c33-b3e8-181e6065f133",
+        "fromTable": "fact_rwa_movement",
+        "fromColumn": "entity",
+        "toTable": "dim_entity",
+        "toColumn": "entity"
+      },
+      {
+        "name": "1dddbc72-a34a-5322-bdcf-3ee984a754b0",
+        "fromTable": "fact_rwa_movement",
+        "fromColumn": "product_code",
+        "toTable": "dim_product",
+        "toColumn": "product_code"
+      },
+      {
+        "name": "2ad1e191-6c8b-5147-a52b-2682a9ad33be",
+        "fromTable": "fact_rwa_movement",
+        "fromColumn": "reporting_class",
+        "toTable": "dim_exposure_class",
+        "toColumn": "reporting_class"
+      },
+      {
+        "name": "d6b6b948-5604-5f7b-9cbd-498cc223032f",
+        "fromTable": "fact_rwa_movement",
+        "fromColumn": "step",
+        "toTable": "dim_bridge_step",
+        "toColumn": "step"
+      },
+      {
+        "name": "37b9bd53-fc99-551e-a6df-19fb44488682",
+        "fromTable": "fact_rwa_bridge",
+        "fromColumn": "period_end",
+        "toTable": "dim_date",
+        "toColumn": "period_end"
+      },
+      {
+        "name": "30c1187e-f47f-5de9-a748-2250a5283454",
+        "fromTable": "fact_rwa_bridge",
+        "fromColumn": "entity",
+        "toTable": "dim_entity",
+        "toColumn": "entity"
+      },
+      {
+        "name": "4f01fd40-b605-5197-9b06-66ade7f335c4",
+        "fromTable": "fact_rwa_bridge",
+        "fromColumn": "product_code",
+        "toTable": "dim_product",
+        "toColumn": "product_code"
+      },
+      {
+        "name": "6380302b-709f-5b1f-a787-df7ce928ecd9",
+        "fromTable": "fact_rwa_bridge",
+        "fromColumn": "reporting_class",
+        "toTable": "dim_exposure_class",
+        "toColumn": "reporting_class"
+      },
+      {
+        "name": "4335ce51-78ad-5b3d-9a79-a3f30c8968bb",
+        "fromTable": "fact_rwa_bridge",
+        "fromColumn": "step",
+        "toTable": "dim_bridge_step",
+        "toColumn": "step"
+      },
+      {
+        "name": "3f9002e0-8757-5e2f-b891-31fd1aa35756",
+        "fromTable": "fact_output_floor",
+        "fromColumn": "period_end",
+        "toTable": "dim_date",
+        "toColumn": "period_end"
+      },
+      {
+        "name": "9d780209-3539-5649-9d05-a80dc991aed3",
+        "fromTable": "fact_output_floor_class",
+        "fromColumn": "period_end",
+        "toTable": "dim_date",
+        "toColumn": "period_end"
+      },
+      {
+        "name": "5a87d5ca-d61d-53b2-b0ca-01ff1019dc9a",
+        "fromTable": "fact_output_floor_class",
+        "fromColumn": "entity",
+        "toTable": "dim_entity",
+        "toColumn": "entity"
+      },
+      {
+        "name": "2c67cd56-8ac6-574a-8528-6008a70e77b9",
+        "fromTable": "fact_output_floor_class",
+        "fromColumn": "reporting_class",
+        "toTable": "dim_exposure_class",
+        "toColumn": "reporting_class"
+      },
+      {
+        "name": "b249e07a-c028-5e5e-8191-07d622408503",
+        "fromTable": "fact_rw_basis",
+        "fromColumn": "period_end",
+        "toTable": "dim_date",
+        "toColumn": "period_end"
+      },
+      {
+        "name": "309b2e6c-846e-5167-9127-5b42e69b29f5",
+        "fromTable": "fact_rw_basis",
+        "fromColumn": "reporting_class",
+        "toTable": "dim_exposure_class",
+        "toColumn": "reporting_class"
+      },
+      {
+        "name": "4968d948-df50-515c-b962-4b304b749c22",
+        "fromTable": "fact_top_movers",
+        "fromColumn": "period_end",
+        "toTable": "dim_date",
+        "toColumn": "period_end"
+      },
+      {
+        "name": "e9cf3175-76d2-5606-b102-02fa79549aeb",
+        "fromTable": "fact_top_movers",
+        "fromColumn": "entity",
+        "toTable": "dim_entity",
+        "toColumn": "entity"
+      },
+      {
+        "name": "8d884f7d-1604-5208-a5f5-12d9db3970c8",
+        "fromTable": "fact_top_movers",
+        "fromColumn": "product_code",
+        "toTable": "dim_product",
+        "toColumn": "product_code"
+      },
+      {
+        "name": "5f725390-6df3-5d69-9fd4-37b33963fbc6",
+        "fromTable": "fact_top_movers",
+        "fromColumn": "reporting_class",
+        "toTable": "dim_exposure_class",
+        "toColumn": "reporting_class"
+      },
+      {
+        "name": "a7c33eed-38b7-530f-b183-93350ed99bf9",
+        "fromTable": "fact_top_movers",
+        "fromColumn": "step",
+        "toTable": "dim_bridge_step",
+        "toColumn": "step"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DataFolder",
+        "kind": "m",
+        "lineageTag": "9464d151-baf0-5fb0-8266-a5d47c2aafd8",
+        "expression": "\"C:\\basel-risk-portfolio\\out\\powerbi\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFolder\", \"dim_date\", \"dim_product\", \"dim_entity\", \"dim_exposure_class\", \"dim_bridge_step\", \"fact_rwa\", \"fact_rwa_movement\", \"fact_rwa_bridge\", \"fact_output_floor\", \"fact_output_floor_class\", \"fact_rw_basis\", \"fact_top_movers\"]"
+      }
+    ]
+  }
+}

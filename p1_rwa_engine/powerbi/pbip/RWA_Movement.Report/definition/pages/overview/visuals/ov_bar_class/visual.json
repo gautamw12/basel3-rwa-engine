@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "ov_bar_class",
+  "position": {
+    "x": 652,
+    "y": 106,
+    "z": 7000,
+    "width": 608,
+    "height": 290,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_exposure_class"
+                    }
+                  },
+                  "Property": "class_name"
+                }
+              },
+              "queryRef": "dim_exposure_class.class_name",
+              "nativeQueryRef": "class_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "SA RWA (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.SA RWA (latest)",
+              "nativeQueryRef": "SA RWA (latest)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SA RWA by exposure class, latest month-end (EUR)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

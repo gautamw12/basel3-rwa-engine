@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "mv_matrix",
+  "position": {
+    "x": 20,
+    "y": 438,
+    "z": 8000,
+    "width": 560,
+    "height": 266,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_bridge_step"
+                    }
+                  },
+                  "Property": "step"
+                }
+              },
+              "queryRef": "dim_bridge_step.step",
+              "nativeQueryRef": "step"
+            }
+          ]
+        },
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_product"
+                    }
+                  },
+                  "Property": "segment_name"
+                }
+              },
+              "queryRef": "dim_product.segment_name",
+              "nativeQueryRef": "segment_name"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa_movement"
+                    }
+                  },
+                  "Property": "RWA change"
+                }
+              },
+              "queryRef": "fact_rwa_movement.RWA change",
+              "nativeQueryRef": "RWA change"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Driver by segment (EUR)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

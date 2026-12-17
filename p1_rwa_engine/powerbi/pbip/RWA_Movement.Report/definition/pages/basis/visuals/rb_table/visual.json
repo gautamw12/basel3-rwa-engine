@@ -1,0 +1,116 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "rb_table",
+  "position": {
+    "x": 20,
+    "y": 106,
+    "z": 2000,
+    "width": 1240,
+    "height": 598,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rw_basis"
+                    }
+                  },
+                  "Property": "rw_basis"
+                }
+              },
+              "queryRef": "fact_rw_basis.rw_basis",
+              "nativeQueryRef": "rw_basis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rw_basis"
+                    }
+                  },
+                  "Property": "risk_weight"
+                }
+              },
+              "queryRef": "fact_rw_basis.risk_weight",
+              "nativeQueryRef": "risk_weight"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rw_basis"
+                    }
+                  },
+                  "Property": "Basis loans"
+                }
+              },
+              "queryRef": "fact_rw_basis.Basis loans",
+              "nativeQueryRef": "Basis loans"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rw_basis"
+                    }
+                  },
+                  "Property": "Basis EAD"
+                }
+              },
+              "queryRef": "fact_rw_basis.Basis EAD",
+              "nativeQueryRef": "Basis EAD"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rw_basis"
+                    }
+                  },
+                  "Property": "Basis RWA"
+                }
+              },
+              "queryRef": "fact_rw_basis.Basis RWA",
+              "nativeQueryRef": "Basis RWA"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Every euro of RWA traced to the Basel paragraph that produced its risk weight'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

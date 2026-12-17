@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "fl_matrix",
+  "position": {
+    "x": 652,
+    "y": 418,
+    "z": 9000,
+    "width": 608,
+    "height": 286,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_exposure_class"
+                    }
+                  },
+                  "Property": "class_name"
+                }
+              },
+              "queryRef": "dim_exposure_class.class_name",
+              "nativeQueryRef": "class_name"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "SA RWA (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.SA RWA (latest)",
+              "nativeQueryRef": "SA RWA (latest)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "IRB RWA (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.IRB RWA (latest)",
+              "nativeQueryRef": "IRB RWA (latest)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "IRB to SA ratio"
+                }
+              },
+              "queryRef": "fact_rwa.IRB to SA ratio",
+              "nativeQueryRef": "IRB to SA ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_output_floor_class"
+                    }
+                  },
+                  "Property": "Floor add-on allocated"
+                }
+              },
+              "queryRef": "fact_output_floor_class.Floor add-on allocated",
+              "nativeQueryRef": "Floor add-on allocated"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'IRB against SA by exposure class'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

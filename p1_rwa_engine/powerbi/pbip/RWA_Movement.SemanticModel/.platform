@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "RWA_Movement"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "9f21f3bf-c503-5dfe-b352-6b40e1c95e5a"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "fl_line",
+  "position": {
+    "x": 20,
+    "y": 106,
+    "z": 6000,
+    "width": 760,
+    "height": 300,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_date"
+                    }
+                  },
+                  "Property": "month_label"
+                }
+              },
+              "queryRef": "dim_date.month_label",
+              "nativeQueryRef": "month_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "SA RWA (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.SA RWA (latest)",
+              "nativeQueryRef": "SA RWA (latest)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "IRB RWA (latest)"
+                }
+              },
+              "queryRef": "fact_rwa.IRB RWA (latest)",
+              "nativeQueryRef": "IRB RWA (latest)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "Output floor RWA"
+                }
+              },
+              "queryRef": "fact_rwa.Output floor RWA",
+              "nativeQueryRef": "Output floor RWA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_rwa"
+                    }
+                  },
+                  "Property": "Floored RWA"
+                }
+              },
+              "queryRef": "fact_rwa.Floored RWA",
+              "nativeQueryRef": "Floored RWA"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_date"
+                  }
+                },
+                "Property": "month_label"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": false
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Internal-model RWA against the output floor (EUR)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

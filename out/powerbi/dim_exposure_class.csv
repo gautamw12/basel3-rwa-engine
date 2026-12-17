@@ -1,0 +1,12 @@
+reporting_class,class_name,class_sort
+RRE_GENERAL,Residential real estate,1
+RRE_IPRE,Residential real estate - income producing,2
+CRE_GENERAL,Commercial real estate,3
+CRE_IPRE,Commercial real estate - income producing,4
+RETAIL_REGULATORY,Regulatory retail,5
+RETAIL_TRANSACTOR,Retail transactors,6
+RETAIL_OTHER,Other retail,7
+CORPORATE_RATED,Corporate - rated,8
+CORPORATE_SME,Corporate - SME,9
+CORPORATE_UNRATED,Corporate - unrated,10
+DEFAULTED,Defaulted,11

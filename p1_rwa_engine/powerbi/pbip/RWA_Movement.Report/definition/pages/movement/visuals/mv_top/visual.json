@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "mv_top",
+  "position": {
+    "x": 592,
+    "y": 438,
+    "z": 9000,
+    "width": 668,
+    "height": 266,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_top_movers"
+                    }
+                  },
+                  "Property": "loan_id"
+                }
+              },
+              "queryRef": "fact_top_movers.loan_id",
+              "nativeQueryRef": "loan_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_top_movers"
+                    }
+                  },
+                  "Property": "step"
+                }
+              },
+              "queryRef": "fact_top_movers.step",
+              "nativeQueryRef": "step"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_top_movers"
+                    }
+                  },
+                  "Property": "product_code"
+                }
+              },
+              "queryRef": "fact_top_movers.product_code",
+              "nativeQueryRef": "product_code"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_top_movers"
+                    }
+                  },
+                  "Property": "rw_basis_prior"
+                }
+              },
+              "queryRef": "fact_top_movers.rw_basis_prior",
+              "nativeQueryRef": "rw_basis_prior"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_top_movers"
+                    }
+                  },
+                  "Property": "rw_basis_current"
+                }
+              },
+              "queryRef": "fact_top_movers.rw_basis_current",
+              "nativeQueryRef": "rw_basis_current"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_top_movers"
+                    }
+                  },
+                  "Property": "Mover RWA change"
+                }
+              },
+              "queryRef": "fact_top_movers.Mover RWA change",
+              "nativeQueryRef": "Mover RWA change"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Largest single-loan movers and the Basel rule that changed'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

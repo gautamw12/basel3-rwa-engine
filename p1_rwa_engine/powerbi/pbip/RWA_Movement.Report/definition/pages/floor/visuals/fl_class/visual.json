@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "fl_class",
+  "position": {
+    "x": 20,
+    "y": 418,
+    "z": 8000,
+    "width": 620,
+    "height": 286,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_exposure_class"
+                    }
+                  },
+                  "Property": "class_name"
+                }
+              },
+              "queryRef": "dim_exposure_class.class_name",
+              "nativeQueryRef": "class_name"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_output_floor_class"
+                    }
+                  },
+                  "Property": "Floor add-on allocated"
+                }
+              },
+              "queryRef": "fact_output_floor_class.Floor add-on allocated",
+              "nativeQueryRef": "Floor add-on allocated"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Where the add-on comes from, latest month-end (EUR)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

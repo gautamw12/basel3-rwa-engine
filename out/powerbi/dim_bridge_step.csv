@@ -1,0 +1,11 @@
+step,step_sort,step_group
+Opening RWA,0,Opening
+New lending,1,New and exited loans
+Volume,2,Existing loans
+Rating migration,3,Existing loans
+Collateral,4,Existing loans
+FX,5,Existing loans
+Other,6,Existing loans
+Matured,7,New and exited loans
+Repaid early,8,New and exited loans
+Written off,9,New and exited loans

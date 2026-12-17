@@ -1,0 +1,15 @@
+product_code,product_name,segment,segment_name,sa_treatment,commitment_type
+AUTO,Auto loan,RETAIL,Retail,RETAIL,OTHER_COMMITMENT
+CARD,Credit card,RETAIL,Retail,RETAIL,UNCOND_CANCELLABLE
+CORP_RCF,Corporate revolving credit facility,CORPORATE,Corporate,CORPORATE,OTHER_COMMITMENT
+CORP_TERM,Corporate term loan,CORPORATE,Corporate,CORPORATE,OTHER_COMMITMENT
+CRE_INV,Commercial real estate - investment,MORTGAGE,Mortgage,CRE_IPRE,OTHER_COMMITMENT
+CRE_OO,Commercial real estate - owner occupied,MORTGAGE,Mortgage,CRE_GENERAL,OTHER_COMMITMENT
+FIN_GTEE,Financial guarantee,CORPORATE,Corporate,CORPORATE,DIRECT_CREDIT_SUBSTITUTE
+MTG_BTL,Residential mortgage - buy to let,MORTGAGE,Mortgage,RRE_IPRE,OTHER_COMMITMENT
+MTG_OO,Residential mortgage - owner occupied,MORTGAGE,Mortgage,RRE_GENERAL,OTHER_COMMITMENT
+OD,Overdraft,RETAIL,Retail,RETAIL,UNCOND_CANCELLABLE
+PERF_BOND,Performance bond,CORPORATE,Corporate,CORPORATE,TRANSACTION_CONTINGENT
+PL,Personal loan,RETAIL,Retail,RETAIL,OTHER_COMMITMENT
+SME_LOAN,Small business loan,RETAIL,Retail,RETAIL,OTHER_COMMITMENT
+TRADE_LC,Trade letter of credit,CORPORATE,Corporate,CORPORATE,TRADE_LC
